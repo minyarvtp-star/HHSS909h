@@ -32,6 +32,12 @@ jobs:
           VITE_API_ID: ${{ secrets.TELEGRAM_API_ID }}
           VITE_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
 
+      - name: Ensure Cloudflare Pages project exists
+        run: npx wrangler pages project create munyar-telegram --production-branch main || true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
