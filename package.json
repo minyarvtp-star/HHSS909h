@@ -1,0 +1,24 @@
+{
+  "name": "munyar-telegram",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch server/index.ts",
+    "build": "vite build",
+    "start": "tsx server/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "express": "^4.21.2",
+    "gramjs": "^2.26.21",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.0",
+    "typescript": "^5.7.2",
+    "tsx": "^4.19.2",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {}
+}
