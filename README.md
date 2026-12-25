@@ -1,45 +1,45 @@
 # MUNYAR TELEGRAM
 
-MUNYAR TELEGRAM is an independent, Arabic-first Telegram web client project. The deployment target is Cloudflare Pages (free `*.pages.dev` address). The actual messaging engine is based on the official Telegram Web K open-source client, built from source and patched with MUNYAR branding.
+MUNYAR TELEGRAM is an independent Arabic-first Telegram web client. It builds the open-source Telegram Web K browser client with MUNYAR branding and deploys the static result to GitHub Pages.
 
-## Important architecture change
+## Architecture
 
-The previous React/Express files in this repository are an early local prototype only. They are **not** the Telegram client and must not be exposed publicly. The Cloudflare deployment workflow builds the browser-based Telegram Web K client instead.
+- Telegram authentication and MTProto communication run in the user's browser.
+- MUNYAR does not operate an application server or store Telegram user credentials.
+- Telegram authorization/session data remains in the user's browser storage, managed by the Telegram Web K client. Log out on shared devices.
+- GitHub Pages serves static files only; it is not an MTProto server.
+- MUNYAR is an independent third-party client and is not an official Telegram product.
 
-- Telegram authentication and MTProto run in the user's browser.
-- Phone numbers, login codes, 2FA passwords and Telegram authorization keys are not sent to a MUNYAR application server.
-- Telegram authorization data is stored by the client in that user's browser storage. Users should use a trusted/private device and log out on shared devices.
-- Cloudflare Pages serves the static application; it does not host a long-running MTProto server.
-- MUNYAR is an independent third-party client, not an official Telegram product.
+## Required GitHub Actions secrets
 
-## Cloudflare deployment
-
-Create a Cloudflare Pages project named `munyar-telegram` (Free plan is sufficient for static hosting). Add these GitHub Actions repository secrets:
+In the repository, open **Settings → Secrets and variables → Actions → New repository secret** and add:
 
 | Secret | Value |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | Cloudflare API token with permission to deploy Cloudflare Pages |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
-| `TELEGRAM_API_ID` | Your application's API ID from https://my.telegram.org/apps |
-| `TELEGRAM_API_HASH` | A newly rotated API hash for this application |
+| `TELEGRAM_API_ID` | Telegram application API ID |
+| `TELEGRAM_API_HASH` | A newly rotated API hash from https://my.telegram.org/apps |
 
-Do not put credentials in source files or commit them. The Telegram API hash is compiled into the public web client bundle because Telegram's browser clients must identify the application; it is not a user login credential. Use an app-specific API ID/hash and rotate any value that was exposed publicly.
+Never commit the API hash to source files. Telegram browser clients require the API credentials in their public client bundle at runtime/build output, so the API hash is not a user account password or login code. However, it is still an application credential and should be rotated if exposed. Do not share Telegram login codes, 2FA passwords, or session data with anyone.
 
-After the secrets are added, push to `main` or run the workflow manually from GitHub Actions. The site will be published at:
+## Deploy
 
-`https://munyar-telegram.pages.dev`
+1. Add the two repository secrets above.
+2. Open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+3. Push to `main` or run **Actions → Build and deploy MUNYAR TELEGRAM to GitHub Pages → Run workflow**.
 
-## Build process
+Expected project URL:
+`https://minyarvtp-star.github.io/HHSS909h/`
 
-`scripts/build-cloudflare.mjs` checks out the upstream Telegram Web K source, applies the limited MUNYAR title/branding changes, builds it, retains its GPL license notice and produces the static `dist` directory. The workflow deploys that directory to Cloudflare Pages.
+The URL becomes active only after GitHub Pages is enabled and the workflow completes successfully.
 
-Upstream project: https://github.com/TelegramOrg/Telegram-web-k  
-License: GNU GPL v3 (see upstream LICENSE and deployed LICENSE-TELEGRAM-WEB-K).
+## Build source and license
+
+The build script fetches Telegram Web K from https://github.com/TelegramOrg/Telegram-web-k, applies MUNYAR branding, builds the static client, and copies the upstream GPL license and third-party notices into the output. Telegram Web K is licensed under GNU GPL v3. Modifications and redistributed source must comply with that license.
 
 ## Telegram compliance
 
-All users must be clearly informed that MUNYAR TELEGRAM uses the Telegram API and is an independent third-party client. The application must preserve Telegram's core behavior, privacy and security requirements and must not be used for spam, flooding or manipulation. See https://core.telegram.org/api/terms.
+MUNYAR TELEGRAM uses the Telegram API and is an independent third-party client. It must not be represented as an official Telegram product. Users must follow https://core.telegram.org/api/terms.
 
-## Legacy local prototype
+## Legacy prototype
 
-The old `server/index.ts` Express starter and `.env` instructions are retained for reference only. They are not used by the Cloudflare Pages build. Never publish that local prototype or expose its local password endpoint.
+The old React/Express files are an early local prototype and are not the messaging client. Do not deploy or expose `server/index.ts` as a public application server.
