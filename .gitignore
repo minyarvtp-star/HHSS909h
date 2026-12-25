@@ -4,3 +4,6 @@ dist/
 .sessions/
 *.log
 .DS_Store
+
+# Temporary upstream source and build output
+.build/
