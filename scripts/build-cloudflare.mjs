@@ -8,7 +8,7 @@ const upstream = path.join(work, "telegram-web-k");
 const apiId = process.env.VITE_API_ID;
 const apiHash = process.env.VITE_API_HASH;
 
-if (!apiId || !/^\\d+$/.test(apiId)) throw new Error("Missing or invalid VITE_API_ID build secret.");
+if (!apiId || !/^[0-9]+$/.test(apiId)) throw new Error("Missing or invalid VITE_API_ID build secret.");
 if (!apiHash || apiHash.length < 20) throw new Error("Missing VITE_API_HASH build secret.");
 mkdirSync(work, { recursive: true });
 
@@ -54,8 +54,8 @@ const dist = path.join(upstream, "dist");
 if (!existsSync(path.join(dist, "index.html"))) throw new Error("Telegram Web K build did not produce dist/index.html.");
 copyFileSync(path.join(upstream, "LICENSE"), path.join(dist, "LICENSE-TELEGRAM-WEB-K"));
 writeFileSync(path.join(dist, "MUNYAR-THIRD-PARTY-NOTICES.txt"),
-  "MUNYAR TELEGRAM uses Telegram Web K (TelegramOrg/Telegram-web-k), licensed under GNU GPL v3.\\n" +
-  "Upstream source: https://github.com/TelegramOrg/Telegram-web-k\\n" +
-  "This deployment includes branding modifications made by MUNYAR TELEGRAM.\\n" +
-  "The Telegram API is provided by Telegram. MUNYAR TELEGRAM is an independent third-party client and is not an official Telegram product.\\n");
+  "MUNYAR TELEGRAM uses Telegram Web K (TelegramOrg/Telegram-web-k), licensed under GNU GPL v3." + String.fromCharCode(10) +
+  "Upstream source: https://github.com/TelegramOrg/Telegram-web-k" + String.fromCharCode(10) +
+  "This deployment includes branding modifications made by MUNYAR TELEGRAM." + String.fromCharCode(10) +
+  "The Telegram API is provided by Telegram. MUNYAR TELEGRAM is an independent third-party client and is not an official Telegram product." + String.fromCharCode(10));
 console.log("MUNYAR TELEGRAM static client built successfully.");
