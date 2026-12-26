@@ -21,7 +21,7 @@ if (!existsSync(path.join(upstream, ".git"))) {
 function replace(file, from, to) {
   const full = path.join(upstream, file);
   const source = readFileSync(full, "utf8");
-  if (!source.includes(from)) throw new Error(`Branding patch target not found in ${file}; upstream may have changed.`);
+  if (!source.includes(from)) throw new Error(`Branding/deployment patch target not found in ${file}; upstream may have changed.`);
   writeFileSync(full, source.replace(from, to));
 }
 
@@ -31,6 +31,9 @@ replace("vite.config.ts",
 replace("vite.config.ts",
   "description: 'Telegram is a cloud-based mobile and desktop messaging app with a focus on security and speed.',",
   "description: 'MUNYAR TELEGRAM — تجربة مراسلة مستقلة تعمل عبر Telegram API.',");
+replace("vite.config.ts",
+  "  base: '',",
+  "  base: '/HHSS909h/',");
 replace("src/config/app.ts",
   "return `Telegram Web${App.suffix} ${App.version} (${App.build})`;",
   "return `MUNYAR TELEGRAM ${App.version} (${App.build})`;");
